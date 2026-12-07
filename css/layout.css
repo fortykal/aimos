@@ -242,3 +242,84 @@ body {
 .section02 .gallery-bar.active {
   background-color: #4d7dff;
 }
+
+.section03 {
+  padding: 130px 73px 100px;
+}
+.section03 .section-title {
+  margin: 0 0 32px;
+  padding-top: 32px;
+  border-top: 1px solid #111;
+  font-size: 20px;
+  font-weight: 400;
+}
+.section03 .container {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+}
+.section03 .values-swiper,
+.section03 .values-list {
+  flex: 1;
+  min-width: 0;
+}
+.section03 .img-box {
+  display: block;
+  width: 100%;
+  height: 440px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.section03 .values-item {
+  border-bottom: 1px solid #c9ced8;
+}
+.section03 .values-item.active .values-title::before {
+  background-color: #2563eb;
+}
+.section03 .values-item.active .values-panel {
+  max-height: 240px;
+  opacity: 1;
+}
+.section03 .values-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 24px 0;
+  border: 0;
+  background-color: transparent;
+  color: #111;
+  font-family: inherit;
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 48px;
+  text-align: left;
+  cursor: pointer;
+}
+.section03 .values-title::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background-color: #c9ced8;
+  transition: background-color 0.2s;
+}
+.section03 .values-title span + span {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 36px;
+}
+.section03 .values-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.45s ease, opacity 0.3s ease;
+}
+.section03 .values-desc {
+  margin: 0;
+  padding: 0 0 24px 28px;
+  color: #737b88;
+  font-size: 17px;
+  line-height: 27px;
+}
