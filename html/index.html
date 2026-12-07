@@ -21,7 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_forward,arrow_outward,keyboard_arrow_down,keyboard_arrow_up,language"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=chevron_right,chevron_left,arrow_forward,arrow_outward,keyboard_arrow_down,keyboard_arrow_up,language"
     />
     <link rel="stylesheet" href="../css/layout.css" />
   </head>
@@ -82,10 +82,37 @@
             Aimos는 철의 순환을 통해 산업과 사회, 나아가 지구의 지속 가능성을 높이는 플랫폼을 만듭니다.
           </p>
 
-          <a class="about-link" href="/about">
+          <a class="about-link" href="">
             About Aimos
             <span class="material-symbols-outlined about-arrow"> arrow_forward </span>
           </a>
+        </div>
+      </div>
+    </section>
+    <section class="section02">
+      <div class="gallery-view">
+        <div class="gallery-images">
+          <img class="img-box active" src="../images/main/main_image1.jpg" />
+          <img class="img-box" src="../images/main/main_image2.jpg" />
+          <img class="img-box" src="../images/main/main_image3.jpg" />
+          <img class="img-box" src="../images/main/main_image4.jpg" />
+          <img class="img-box" src="../images/main/main_image5.jpg" />
+        </div>
+
+        <button class="gallery-arrow gallery-prev" type="button">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+
+        <button class="gallery-arrow gallery-next" type="button">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+
+        <div class="gallery-bars">
+          <span class="gallery-bar active"></span>
+          <span class="gallery-bar"></span>
+          <span class="gallery-bar"></span>
+          <span class="gallery-bar"></span>
+          <span class="gallery-bar"></span>
         </div>
       </div>
     </section>
@@ -97,6 +124,30 @@
       button.addEventListener("click", () => {
         language.hidden = !language.hidden;
         arrow.textContent = language.hidden ? "keyboard_arrow_down" : "keyboard_arrow_up";
+      });
+      const galleryImages = document.querySelectorAll(".section02 .img-box");
+      const galleryPrev = document.querySelector(".section02 .gallery-prev");
+      const galleryNext = document.querySelector(".section02 .gallery-next");
+      const galleryBars = document.querySelectorAll(".section02 .gallery-bar");
+
+      let currentImage = 0;
+
+      function changeGalleryImage(nextImage) {
+        galleryImages[currentImage].classList.remove("active");
+        galleryBars[currentImage].classList.remove("active");
+
+        currentImage = (nextImage + galleryImages.length) % galleryImages.length;
+
+        galleryImages[currentImage].classList.add("active");
+        galleryBars[currentImage].classList.add("active");
+      }
+
+      galleryPrev.addEventListener("click", () => {
+        changeGalleryImage(currentImage - 1);
+      });
+
+      galleryNext.addEventListener("click", () => {
+        changeGalleryImage(currentImage + 1);
       });
     </script>
   </body>
