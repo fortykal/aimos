@@ -151,7 +151,8 @@ body {
   font-size: 17px;
   line-height: 27px;
 }
-.section01 .about-link {
+.section01 .about-link,
+.section05 .about-link {
   display: inline-flex;
   align-items: center;
   gap: 18px;
@@ -164,13 +165,16 @@ body {
   line-height: 24px;
   text-decoration: none;
 }
-.section01 .about-link:hover {
+.section01 .about-link:hover,
+.section05 .about-link:hover {
   color: #2563eb;
 }
-.section01 .about-link:hover .about-arrow {
+.section01 .about-link:hover .about-arrow,
+.section05 .about-link:hover .about-arrow {
   transform: translateX(-8px);
 }
-.section01 .about-link .about-arrow {
+.section01 .about-link .about-arrow,
+.section05 .about-link .about-arrow {
   font-size: 22px;
   line-height: 22px;
   transition: transform 0.2s;
@@ -322,4 +326,111 @@ body {
   color: #737b88;
   font-size: 17px;
   line-height: 27px;
+}
+
+.section04-trigger {
+  display: block;
+  width: min(92%, 1760px);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.section04-trigger img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+dialog.section04-modal[open] {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(1200px, 100vw - 32px, 128dvh);
+  height: -moz-fit-content;
+  height: fit-content;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: #000;
+}
+
+dialog.section04-modal::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.section04-modal video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.section04-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  margin: 0;
+}
+
+.section04-close button {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #242424;
+  color: #fff;
+  font: 28px/1 sans-serif;
+  cursor: pointer;
+}
+
+body:has(.section04-modal[open]) {
+  overflow: hidden;
+}
+
+.section05 {
+  width: min(92%, 1760px);
+  margin: clamp(48px, 5vw, 88px) auto;
+  border-top: 1px solid #2b2b2b;
+  color: #2b2b2b;
+}
+.section05 .container {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 32px;
+}
+.section05 .section05-kicker,
+.section05 .content {
+  width: 50%;
+}
+.section05 .section05-kicker {
+  margin: 0;
+  font-size: 18px;
+  line-height: 27px;
+}
+.section05 .section05-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+@media (max-width: 700px) {
+  .section05 .container {
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 20px;
+  }
+  .section05 .section05-kicker,
+  .section05 .content {
+    width: 100%;
+  }
 }

@@ -184,6 +184,55 @@
         </div>
       </div>
     </section>
+    <section class="section04">
+      <button class="section04-trigger" type="button" aria-haspopup="dialog">
+        <img src="https://aimos.ai/images/main_video_thumnail.jpg" alt="아이모스 소개 영상 재생" />
+      </button>
+
+      <dialog class="section04-modal">
+        <form method="dialog" class="section04-close">
+          <button type="submit" title="영상 닫기">×</button>
+        </form>
+
+        <video controls playsinline preload="none">
+          <source src="../images/main/240119_AIMOS_Kor_Full (1).mp4" type="video/mp4" />
+          <source src="https://8acgispt14916.edge.naverncp.com/video/240119_AIMOS_Kor_Full.mp4" type="video/mp4" />
+        </video>
+      </dialog>
+    </section>
+    <section class="section05">
+      <div class="container">
+        <p class="section05-kicker">News Feed</p>
+
+        <div class="content">
+          <h2 class="section05-title">
+            Aimos의 다양한 소식을<br />
+            빠르고 정확하게 알려드립니다.
+          </h2>
+
+          <a class="about-link" href="https://aimos.ai/news">
+            Read More
+            <span class="material-symbols-outlined about-arrow">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <script type="module">
+      const trigger = document.querySelector(".section04-trigger");
+      const modal = document.querySelector(".section04-modal");
+      const video = modal.querySelector("video");
+
+      trigger.addEventListener("click", () => {
+        modal.showModal();
+        video.play().catch(() => {
+          // 자동 재생이 제한되면 영상의 재생 버튼을 누르면 돼요.
+        });
+      });
+
+      modal.addEventListener("close", () => {
+        video.pause();
+      });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
       const button = document.querySelector(".btn-language");
